@@ -20,7 +20,7 @@ import ue9
 # MAX_REQUESTS is the number of packets to be read.
 MAX_REQUESTS = 75
 # SCAN_FREQUENCY is the scan frequency of stream mode in Hz
-SCAN_FREQUENCY = 5000
+SCAN_FREQUENCY = 100
 
 d = None
 
@@ -50,7 +50,7 @@ d.streamConfig(NumChannels=2, PChannels=[0, 1], NChannels=[31, 31], Resolution=3
 # U6
 # Uncomment these lines to stream from a U6
 ###############################################################################
-'''
+
 # At high frequencies ( >5 kHz), the number of samples will be MAX_REQUESTS
 # times 48 (packets per request) times 25 (samples per packet).
 d = u6.U6()
@@ -60,8 +60,8 @@ d.getCalibrationData()
 
 print("Configuring U6 stream")
 
-d.streamConfig(NumChannels=2, ChannelNumbers=[0, 1], ChannelOptions=[0, 0], SettlingFactor=1, ResolutionIndex=1, ScanFrequency=SCAN_FREQUENCY)
-'''
+d.streamConfig(NumChannels=4, ChannelNumbers=[0, 1, 2, 3], ChannelOptions=[0, 0, 0, 0], SettlingFactor=1, ResolutionIndex=1, ScanFrequency=SCAN_FREQUENCY)
+
 
 ###############################################################################
 # UE9
